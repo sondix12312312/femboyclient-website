@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
 import { LicenseActivation } from '@/components/LicenseActivation';
 import Link from 'next/link';
+import { launcherSubscription } from '@/lib/launcher-access';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +29,7 @@ export default async function DashboardPage() {
     : 'Не привязан';
 
   // Проверка подписки
-  const isPremium = profile?.premium_until === 'lifetime' || (profile?.premium_until && new Date(profile.premium_until) > new Date());
+  const isPremium = profile && (await launcherSubscription(user.id, profile.premium_until)).active;
 
   return (
     <div className="dashboard-page">
@@ -91,9 +92,8 @@ export default async function DashboardPage() {
                 </div>
               </div>
               
-              {/* ТУТ ТВОЯ ССЫЛКА НА EXE */}
               <a 
-                href="https://github.com/sondix12312312/femboyclient-website/releases/download/v1.0.0/FemboyClient.exe" 
+                href="/api/launcher/download"
                 className="plan-button" 
                 style={{ width: 'auto', padding: '15px 30px', fontSize: '15px', textDecoration: 'none', display: 'inline-block' }}
               >

@@ -120,17 +120,97 @@ input {
 
 /* LANDING */
 .landing {
-  min-height: 100vh;
+  --winter-mint: #b4f7de;
+  --winter-gold: #ffe0a1;
+  --winter-panel: #10182ce0;
+  --winter-border: #b0d7f545;
+  min-height: 100svh;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
   background:
-    linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.96),
-      rgba(0, 0, 0, 0.65)
-    ),
-    url("/background.jpg") center / cover no-repeat;
-  filter: grayscale(100%);
+    radial-gradient(ellipse at 50% 58%, #0b102b9c 0%, #0c143842 46%, transparent 76%),
+    linear-gradient(180deg, #10142947 0%, #10172e2b 38%, #0b132eb3 79%, #080d20f0 100%),
+    url("/background.jpg") center / cover no-repeat #121d3e;
+}
+
+.landing .navbar {
+  margin-bottom: 12px;
+  border-color: var(--winter-border);
+  background: var(--winter-panel);
+  box-shadow: 0 10px 32px #070c2460;
+}
+
+.landing .navbar::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  inset: auto 4% -10px;
+  height: 12px;
+  opacity: 0.86;
+  background:
+    radial-gradient(circle at 12px 6px, #b4f7de 2px, #76f3c750 4px, transparent 7px),
+    radial-gradient(circle at 38px 8px, #ffb1c2 2px, #ff83aa50 4px, transparent 7px),
+    radial-gradient(circle at 64px 6px, #ffe0a1 2px, #ffcf8050 4px, transparent 7px),
+    linear-gradient(#b0d7f567, #b0d7f567) left 3px / 100% 1px no-repeat;
+  background-size: 78px 12px, 78px 12px, 78px 12px, 100% 1px;
+}
+
+.landing .logo span {
+  color: var(--winter-gold);
+}
+
+.landing .nav-links a {
+  color: #c7d1e5;
+}
+
+.landing .nav-links a:hover {
+  color: var(--winter-mint);
+}
+
+.landing-snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.landing-snow::before,
+.landing-snow::after {
+  position: absolute;
+  inset: -280px 0 0;
+  content: "";
+  background-image:
+    radial-gradient(circle at 11% 29%, #f3fbff 0 1px, transparent 2px),
+    radial-gradient(circle at 35% 76%, #cdf1ff 0 1.7px, transparent 2.7px),
+    radial-gradient(circle at 66% 17%, #e4f2ff 0 0.8px, transparent 1.6px),
+    radial-gradient(circle at 88% 59%, #fafbff 0 1.2px, transparent 2.2px);
+  background-size: 320px 280px;
+  opacity: 0.54;
+  animation: landingSnowfall 22s linear infinite;
+}
+
+.landing-snow::after {
+  inset-block-start: -210px;
+  background-size: 250px 210px;
+  background-position: 80px 40px;
+  opacity: 0.32;
+  animation-duration: 30s;
+  --snow-travel: 210px;
+}
+
+@keyframes landingSnowfall {
+  to { transform: translateY(var(--snow-travel, 280px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-snow::before,
+  .landing-snow::after {
+    animation: none;
+  }
 }
 
 .hero {
@@ -263,6 +343,76 @@ input {
 
 .hero-bottom {
   z-index: 2;
+}
+
+.landing .hero-centered {
+  flex: 1;
+  min-height: 0;
+}
+
+.landing .eyebrow {
+  color: var(--winter-gold);
+  text-shadow: 0 0 20px #ffe0a153;
+}
+
+.landing .hero-centered h1 {
+  font-size: clamp(36px, 9vw, 110px);
+  text-shadow: 0 6px 35px #11182c99;
+}
+
+.landing .hero-centered h1 span {
+  color: var(--winter-mint);
+}
+
+.landing .hero p {
+  color: #e3eaf8;
+  text-shadow: 0 2px 12px #090d1f;
+}
+
+.landing .hero-primary,
+.landing .nav-button {
+  color: #132925;
+  background: var(--winter-mint);
+  box-shadow: 0 5px 24px #a8f6d333;
+}
+
+.landing .hero-primary:hover,
+.landing .nav-button:hover {
+  background: #d5ffed;
+}
+
+.landing .hero-secondary {
+  border-color: var(--winter-border);
+  background: var(--winter-panel);
+}
+
+.landing .hero-secondary:hover {
+  border-color: var(--winter-gold);
+}
+
+.landing a:focus-visible {
+  outline: 2px solid var(--winter-gold);
+  outline-offset: 4px;
+}
+
+.landing .hero-bottom {
+  position: relative;
+  inset: auto;
+  padding: 15px clamp(20px, 4vw, 60px) 24px;
+  color: #b9c5dc;
+}
+
+@media (max-width: 650px) {
+  .landing .navbar { padding-inline: 10px; }
+  .landing .logo {
+    flex-shrink: 0;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .landing .nav-actions a {
+    padding-inline: 7px;
+    white-space: nowrap;
+  }
 }
 
 /* PRICING */

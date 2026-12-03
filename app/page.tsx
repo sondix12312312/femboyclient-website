@@ -4,7 +4,7 @@ import { Navbar } from '@/components/Navbar';
 export default function Home() {
   return (
     <main className="landing">
-      {/* Подключаем умную навигацию */}
+      <div className="landing-snow" aria-hidden="true" />
       <Navbar />
 
       <div className="hero hero-centered">
