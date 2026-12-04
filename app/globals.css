@@ -42,9 +42,9 @@ body {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 58%, #0b102b9c 0%, #0c143842 46%, transparent 76%),
-    linear-gradient(180deg, #10142947 0%, #10172e2b 38%, #0b132eb3 79%, #080d20f0 100%),
-    url("/background.jpg") center / cover no-repeat #121d3e;
+    radial-gradient(ellipse at 50% 51%, #0b102b94 0%, #0c143833 44%, transparent 74%),
+    linear-gradient(180deg, #10142930 0%, #10172e12 38%, #0b132e47 79%, #080d2099 100%),
+    url("/winter-village.webp") center / cover no-repeat #121d3e;
 }
 
 .winter-site a:focus-visible,
