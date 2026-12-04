@@ -39,7 +39,7 @@ export function Navbar({ isDashboard = false }: NavbarProps) {
   return (
     <nav className="navbar">
       <Link href="/" className="logo">
-        <span>✦</span> FemboyClient
+        FemboyClient
       </Link>
 
       <div className="nav-links">

@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
-/* GLOBAL - MONOCHROME THEME */
+/* WINTER THEME */
 :root {
-  --bg: #000000;
-  --card: #0a0a0a;
-  --accent: #ffffff;
-  --accent-hover: #cccccc;
+  --bg: #0b1026;
+  --card: #121a30ed;
+  --accent: #b4f7de;
+  --accent-hover: #d5ffed;
   --text: #ffffff;
-  --muted: #888888;
-  --border: #222222;
-  --success: #ffffff;
+  --muted: #bbc6dd;
+  --border: #b0d7f545;
+  --success: #b4f7de;
+  --winter-gold: #ffe0a1;
+  --winter-panel: #10182ce0;
 }
 
 * {
@@ -27,6 +29,28 @@ body {
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
+}
+
+.winter-site {
+  isolation: isolate;
+}
+
+.winter-site::before {
+  position: fixed;
+  content: "";
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 58%, #0b102b9c 0%, #0c143842 46%, transparent 76%),
+    linear-gradient(180deg, #10142947 0%, #10172e2b 38%, #0b132eb3 79%, #080d20f0 100%),
+    url("/background.jpg") center / cover no-repeat #121d3e;
+}
+
+.winter-site a:focus-visible,
+.winter-site button:focus-visible {
+  outline: 2px solid var(--winter-gold);
+  outline-offset: 4px;
 }
 
 a {
@@ -120,30 +144,18 @@ input {
 
 /* LANDING */
 .landing {
-  --winter-mint: #b4f7de;
-  --winter-gold: #ffe0a1;
-  --winter-panel: #10182ce0;
-  --winter-border: #b0d7f545;
   min-height: 100svh;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse at 50% 58%, #0b102b9c 0%, #0c143842 46%, transparent 76%),
-    linear-gradient(180deg, #10142947 0%, #10172e2b 38%, #0b132eb3 79%, #080d20f0 100%),
-    url("/background.jpg") center / cover no-repeat #121d3e;
 }
 
-.landing .navbar {
+.winter-site .navbar {
   margin-bottom: 12px;
-  border-color: var(--winter-border);
   background: var(--winter-panel);
   box-shadow: 0 10px 32px #070c2460;
 }
 
-.landing .navbar::after {
+.winter-site .navbar::after {
   position: absolute;
   content: "";
   pointer-events: none;
@@ -158,20 +170,8 @@ input {
   background-size: 78px 12px, 78px 12px, 78px 12px, 100% 1px;
 }
 
-.landing .logo span {
-  color: var(--winter-gold);
-}
-
-.landing .nav-links a {
-  color: #c7d1e5;
-}
-
-.landing .nav-links a:hover {
-  color: var(--winter-mint);
-}
-
 .landing-snow {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
@@ -207,6 +207,11 @@ input {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:has(.landing-flow) {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
   .landing-snow::before,
   .landing-snow::after {
     animation: none;
@@ -361,7 +366,7 @@ input {
 }
 
 .landing .hero-centered h1 span {
-  color: var(--winter-mint);
+  color: var(--accent);
 }
 
 .landing .hero p {
@@ -370,19 +375,12 @@ input {
 }
 
 .landing .hero-primary,
-.landing .nav-button {
+.winter-site .nav-button {
   color: #132925;
-  background: var(--winter-mint);
   box-shadow: 0 5px 24px #a8f6d333;
 }
 
-.landing .hero-primary:hover,
-.landing .nav-button:hover {
-  background: #d5ffed;
-}
-
 .landing .hero-secondary {
-  border-color: var(--winter-border);
   background: var(--winter-panel);
 }
 
@@ -390,12 +388,18 @@ input {
   border-color: var(--winter-gold);
 }
 
-.landing a:focus-visible {
-  outline: 2px solid var(--winter-gold);
-  outline-offset: 4px;
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing-flow) {
+    scroll-snap-type: y proximity;
+  }
 }
 
-.landing .hero-bottom {
+.landing-flow #pricing {
+  min-height: min(100svh, 820px);
+  scroll-snap-align: start;
+}
+
+.landing-flow .hero-bottom {
   position: relative;
   inset: auto;
   padding: 15px clamp(20px, 4vw, 60px) 24px;
@@ -403,13 +407,13 @@ input {
 }
 
 @media (max-width: 650px) {
-  .landing .navbar { padding-inline: 10px; }
-  .landing .logo {
+  .winter-site .navbar { padding-inline: 10px; }
+  .winter-site .logo {
     flex-shrink: 0;
     font-size: 16px;
     white-space: nowrap;
   }
-  .landing .nav-actions a {
+  .winter-site .nav-actions a {
     padding-inline: 7px;
     white-space: nowrap;
   }
@@ -428,7 +432,7 @@ input {
   text-align: center;
 }
 
-.pricing-content h1 {
+.pricing-content > :is(h1, h2) {
   font-size: clamp(35px, 5vw, 58px);
   font-weight: 900;
   letter-spacing: -2px;
@@ -464,7 +468,7 @@ input {
   border-color: var(--accent);
 }
 
-.plan-card h2 {
+.plan-card :is(h2, h3) {
   font-size: 21px;
   margin-bottom: 12px;
 }
@@ -533,7 +537,7 @@ input {
   top: -12px;
   left: 50%;
   transform: translateX(-50%);
-  background: #fff;
+  background: var(--winter-gold);
   color: #000;
   font-size: 10px;
   font-weight: 800;
@@ -549,13 +553,6 @@ input {
   position: relative;
   overflow: hidden;
   padding-bottom: 70px;
-  background:
-    linear-gradient(
-      rgba(0, 0, 0, 0.82),
-      rgba(0, 0, 0, 0.94)
-    ),
-    url("/background.jpg") center / cover no-repeat;
-  filter: grayscale(100%);
 }
 
 .auth-container {
@@ -567,8 +564,8 @@ input {
 }
 
 .auth-card {
-  background: rgba(10, 10, 10, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 38px;
   backdrop-filter: blur(20px);
@@ -697,13 +694,6 @@ input {
 /* DASHBOARD */
 .dashboard-page {
   min-height: 100vh;
-  background:
-    radial-gradient(
-      circle at 80% 0%,
-      rgba(255, 255, 255, 0.05),
-      transparent 35%
-    ),
-    var(--bg);
 }
 
 .dashboard-navbar {

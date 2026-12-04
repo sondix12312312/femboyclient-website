@@ -88,7 +88,6 @@ export default function RegisterPage() {
     <main className="auth-page">
       <nav className="navbar">
         <Link href="/" className="logo">
-          <span className="logo-icon">✦</span>
           FemboyClient
         </Link>
 
